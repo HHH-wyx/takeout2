@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美食速递 - 您的专属外卖平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B35',
+                        secondary: '#2C3E50',
+                        accent: '#F7B731',
+                        light: '#F8F9FA',
+                        dark: '#1A1A1A'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7B731 100%);
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-primary {
+            background: #FF6B35;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #E55A2B;
+            transform: scale(1.05);
+        }
+
+        .category-item {
+            transition: all 0.3s ease;
+        }
+
+        .category-item:hover {
+            background: #FF6B35;
+            color: white;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-primary">🍜 美食速递</h1>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-secondary hover:text-primary transition-colors font-medium">首页</a>
+                    <a href="#restaurants" class="text-secondary hover:text-primary transition-colors font-medium">餐厅</a>
+                    <a href="#popular" class="text-secondary hover:text-primary transition-colors font-medium">热门菜品</a>
+                    <a href="#how-it-works" class="text-secondary hover:text-primary transition-colors font-medium">如何使用</a>
+                    <a href="#contact" class="text-secondary hover:text-primary transition-colors font-medium">联系我们</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="btn-primary text-white px-6 py-2 rounded-full font-medium">立即订餐</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="hero-gradient text-white py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center animate-fade-in-up">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">美味佳肴，送到家门</h2>
+                <p class="text-xl md:text-2xl mb-8 text-white/90 leading-relaxed max-w-3xl mx-auto">从您最喜爱的餐厅订购美食，快速配送，新鲜到达</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <input type="text" placeholder="输入您的地址" class="px-6 py-4 rounded-full w-full sm:w-96 text-secondary focus:outline-none focus:ring-4 focus:ring-accent">
+                    <button class="bg-secondary text-white px-8 py-4 rounded-full font-medium hover:bg-dark transition-all w-full sm:w-auto">搜索餐厅</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分类区域 -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-3xl font-bold text-center text-secondary mb-12">热门分类</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <div class="category-item text-center p-6 rounded-2xl bg-light cursor-pointer">
+                    <div class="text-5xl mb-3">🍕</div>
+                    <p class="font-medium text-secondary">披萨</p>
+                </div>
+                <div class="category-item text-center p-6 rounded-2xl bg-light cursor-pointer">
+                    <div class="text-5xl mb-3">🍔</div>
+                    <p class="font-medium text-secondary">汉堡</p>
+                </div>
+                <div class="category-item text-center p-6 rounded-2xl bg-light cursor-pointer">
+                    <div class="text-5xl mb-3">🍜</div>
+                    <p class="font-medium text-secondary">面条</p>
+                </div>
+                <div class="category-item text-center p-6 rounded-2xl bg-light cursor-pointer">
+                    <div class="text-5xl mb-3">🍱</div>
+                    <p class="font-medium text-secondary">便当</p>
+                </div>
+                <div class="category-item text-center p-6 rounded-2xl bg-light cursor-pointer">
+                    <div class="text-5xl mb-3">🍰</div>
+                    <p class="font-medium text-secondary">甜品</p>
+                </div>
+                <div class="category-item text-center p-6 rounded-2xl bg-light cursor-pointer">
+                    <div class="text-5xl mb-3">☕</div>
+                    <p class="font-medium text-secondary">饮品</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热门餐厅 -->
+    <section id="restaurants" class="py-16 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-3xl font-bold text-center text-secondary mb-12">热门餐厅</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 餐厅卡片 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                    <img src="/placeholder.svg?height=200&width=400" alt="中华美食" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="text-xl font-bold text-secondary">中华美食坊</h4>
+                            <span class="bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">4.8 ⭐</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 leading-relaxed">正宗中式料理 • 30-40分钟</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold">¥20 起送</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-opacity-90">立即订购</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 餐厅卡片 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                    <img src="/placeholder.svg?height=200&width=400" alt="意式披萨" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="text-xl font-bold text-secondary">意式披萨屋</h4>
+                            <span class="bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">4.9 ⭐</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 leading-relaxed">手工披萨 • 25-35分钟</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold">¥30 起送</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-opacity-90">立即订购</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 餐厅卡片 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                    <img src="/placeholder.svg?height=200&width=400" alt="日式料理" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="text-xl font-bold text-secondary">樱花日料</h4>
+                            <span class="bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">4.7 ⭐</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 leading-relaxed">新鲜寿司 • 35-45分钟</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold">¥40 起送</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-opacity-90">立即订购</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 餐厅卡片 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                    <img src="/placeholder.svg?height=200&width=400" alt="韩式烤肉" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="text-xl font-bold text-secondary">首尔烤肉</h4>
+                            <span class="bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">4.6 ⭐</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 leading-relaxed">韩式料理 • 40-50分钟</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold">¥35 起送</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-opacity-90">立即订购</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 餐厅卡片 5 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                    <img src="/placeholder.svg?height=200&width=400" alt="西式快餐" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="text-xl font-bold text-secondary">美式汉堡王</h4>
+                            <span class="bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">4.5 ⭐</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 leading-relaxed">快餐汉堡 • 20-30分钟</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold">¥25 起送</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-opacity-90">立即订购</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 餐厅卡片 6 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                    <img src="/placeholder.svg?height=200&width=400" alt="甜品店" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="text-xl font-bold text-secondary">甜蜜时光</h4>
+                            <span class="bg-accent text-white px-3 py-1 rounded-full text-sm font-medium">4.9 ⭐</span>
+                        </div>
+                        <p class="text-gray-600 mb-4 leading-relaxed">精致甜品 • 25-35分钟</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold">¥15 起送</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-opacity-90">立即订购</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热门菜品 -->
+    <section id="popular" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-3xl font-bold text-center text-secondary mb-12">本周热门菜品</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-light rounded-2xl overflow-hidden card-hover">
+                    <img src="/placeholder.svg?height=200&width=300" alt="拉面" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <h5 class="font-bold text-secondary mb-2">招牌拉面</h5>
+                        <p class="text-sm text-gray-600 mb-3">浓郁汤底，Q弹面条</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">¥38</span>
+                            <button class="bg-primary text-white px-4 py-1 rounded-full text-sm">加入购物车</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-light rounded-2xl overflow-hidden card-hover">
+                    <img src="/placeholder.svg?height=200&width=300" alt="披萨" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <h5 class="font-bold text-secondary mb-2">玛格丽特披萨</h5>
+                        <p class="text-sm text-gray-600 mb-3">经典意式风味</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">¥58</span>
+                            <button class="bg-primary text-white px-4 py-1 rounded-full text-sm">加入购物车</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-light rounded-2xl overflow-hidden card-hover">
+                    <img src="/placeholder.svg?height=200&width=300" alt="寿司" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <h5 class="font-bold text-secondary mb-2">综合寿司拼盘</h5>
+                        <p class="text-sm text-gray-600 mb-3">新鲜海鲜，精致摆盘</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">¥88</span>
+                            <button class="bg-primary text-white px-4 py-1 rounded-full text-sm">加入购物车</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-light rounded-2xl overflow-hidden card-hover">
+                    <img src="/placeholder.svg?height=200&width=300" alt="汉堡" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <h5 class="font-bold text-secondary mb-2">经典牛肉堡</h5>
+                        <p class="text-sm text-gray-600 mb-3">多汁肉饼，新鲜蔬菜</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-primary font-bold text-lg">¥45</span>
+                            <button class="bg-primary text-white px-4 py-1 rounded-full text-sm">加入购物车</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 如何使用 -->
+    <section id="how-it-works" class="py-16 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-3xl font-bold text-center text-secondary mb-12">如何使用</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="text-center">
+                    <div class="bg-primary text-white w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6">1</div>
+                    <h4 class="text-xl font-bold text-secondary mb-4">选择餐厅</h4>
+                    <p class="text-gray-600 leading-relaxed">浏览附近的餐厅，查看菜单和评价，选择您喜欢的美食</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-accent text-white w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6">2</div>
+                    <h4 class="text-xl font-bold text-secondary mb-4">下单支付</h4>
+                    <p class="text-gray-600 leading-relaxed">添加菜品到购物车，填写配送地址，选择支付方式完成订单</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-secondary text-white w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold mx-auto mb-6">3</div>
+                    <h4 class="text-xl font-bold text-secondary mb-4">快速配送</h4>
+                    <p class="text-gray-600 leading-relaxed">专业骑手快速配送，实时追踪订单状态，新鲜美味送到家</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色服务 -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-3xl font-bold text-center text-secondary mb-12">为什么选择我们</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center p-6">
+                    <div class="text-5xl mb-4">⚡</div>
+                    <h4 class="text-lg font-bold text-secondary mb-3">快速配送</h4>
+                    <p class="text-gray-600 leading-relaxed">平均30分钟送达</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="text-5xl mb-4">🛡️</div>
+                    <h4 class="text-lg font-bold text-secondary mb-3">品质保证</h4>
+                    <p class="text-gray-600 leading-relaxed">严格筛选优质餐厅</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="text-5xl mb-4">💰</div>
+                    <h4 class="text-lg font-bold text-secondary mb-3">优惠多多</h4>
+                    <p class="text-gray-600 leading-relaxed">新用户立减优惠</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="text-5xl mb-4">📱</div>
+                    <h4 class="text-lg font-bold text-secondary mb-3">便捷支付</h4>
+                    <p class="text-gray-600 leading-relaxed">多种支付方式</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-16 bg-secondary text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-3xl font-bold mb-6">立即开始订餐</h3>
+                    <p class="text-lg mb-8 text-white/90 leading-relaxed">下载我们的APP，享受更多专属优惠和便捷服务</p>
+                    <div class="flex gap-4">
+                        <button class="bg-white text-secondary px-6 py-3 rounded-full font-medium hover:bg-light transition-all">App Store</button>
+                        <button class="bg-primary text-white px-6 py-3 rounded-full font-medium hover:bg-opacity-90 transition-all">Google Play</button>
+                    </div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                    <h4 class="text-xl font-bold mb-6">订阅优惠信息</h4>
+                    <form class="space-y-4">
+                        <input type="email" placeholder="输入您的邮箱" class="w-full px-4 py-3 rounded-full text-secondary focus:outline-none focus:ring-2 focus:ring-accent">
+                        <button type="submit" class="w-full bg-primary text-white px-6 py-3 rounded-full font-medium hover:bg-opacity-90 transition-all">订阅</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h5 class="text-xl font-bold mb-4 text-primary">美食速递</h5>
+                    <p class="text-white/70 leading-relaxed">您身边的美食配送专家</p>
+                </div>
+                <div>
+                    <h6 class="font-bold mb-4">关于我们</h6>
+                    <ul class="space-y-2 text-white/70">
+                        <li><a href="#" class="hover:text-primary transition-colors">公司介绍</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">加入我们</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">合作伙伴</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="font-bold mb-4">服务支持</h6>
+                    <ul class="space-y-2 text-white/70">
+                        <li><a href="#" class="hover:text-primary transition-colors">帮助中心</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">配送说明</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">退款政策</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h6 class="font-bold mb-4">联系方式</h6>
+                    <ul class="space-y-2 text-white/70">
+                        <li>📞 400-888-8888</li>
+                        <li>📧 service@fooddelivery.com</li>
+                        <li>📍 北京市朝阳区</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center text-white/70">
+                <p>&copy; 2025 美食速递. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
